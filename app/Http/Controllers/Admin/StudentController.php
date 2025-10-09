@@ -64,4 +64,10 @@ class StudentController extends Controller
         $student->delete();
         return redirect()->route("student.index");
     }
+
+    public function detail($id)
+    {
+        $student= Student::find($id);
+        return view('admin.student.show', compact('student'));
+    }
 }

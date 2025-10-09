@@ -23,7 +23,7 @@
                     <tr class="text-center">
                         <td>{{ $class->id }}</td>
                         <td>{{ $class->name }}</td>
-                        <td>{{ $class->teacher->name ?? ''}}</td>
+                        <td>{{ $class->teacher->name ?? 'No Teacher'}}</td>
                         <td>
                             <div class="d-flex justify-content-center gap-2">
                                 <a href="{{ route('class.edit' , $class->id) }}" class="btn btn-warning">Edit</a>

@@ -43,6 +43,7 @@ Route::post('/student/store' , [StudentController::class,'store'])->name('studen
 Route::get('/student/edit/{id}' , [StudentController::class,'edit'])->name('student.edit');
 Route::post('/student/update/{id}' , [StudentController::class,'update'])->name('student.update');
 Route::get('/student/delete/{id}' , [StudentController::class,'delete'])->name('student.delete');
+Route::get('/student/detail/{id}' , [StudentController::class,'detail'])->name('student.detail');
 
 
 //////////// Subject ////////////

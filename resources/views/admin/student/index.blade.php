@@ -35,6 +35,7 @@
                             <td>
                                 <div class="d-flex justify-content-center gap-2">
                                     <a href="{{ route('student.edit', $student->id) }}" class="btn btn-warning">Edit</a>
+                                    <a href="{{ route('student.detail', $student->id) }}" class="btn btn-primary">Detail</a>
                                     <a href="{{ route('student.delete', $student->id) }}" class="btn btn-danger">Delete</a>
                                 </div>
                             </td>

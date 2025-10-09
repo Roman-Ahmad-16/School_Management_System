@@ -16,11 +16,16 @@ class SchoolClass extends Model
 
     public function student() 
     {
-        return $this->hasMany(Student::class);
+        return $this->hasMany(Student::class, 'class_id');
     }
 
     public function subject()
     {
-        return $this->hasMany(Subject::class);
+        return $this->hasMany(Subject::class , 'class_id');
+    }
+
+        public function exams()
+    {
+        return $this->hasMany(Exam::class, 'class_id');
     }
 }
