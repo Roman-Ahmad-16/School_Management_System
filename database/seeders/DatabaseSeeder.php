@@ -13,11 +13,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            TeacherSeeder::class,
+            SchoolClassSeeder::class,
+            StudentSeeder::class,
+            SubjectSeeder::class,
+            ExamSeeder::class,
+            MarkSeeder::class,
+            AttendanceSeeder::class,
         ]);
     }
 }

@@ -9,7 +9,7 @@ use App\Models\SchoolClass;
 
 class StudentController extends Controller
 {
-    public function index() 
+    public function index()
     {
         $students = Student::all();
         return view("admin.student.index", compact("students"));
@@ -18,7 +18,7 @@ class StudentController extends Controller
     public function create()
     {
         $schoolClasses = SchoolClass::all();
-        return view("admin.student.create" , compact('schoolClasses'));
+        return view("admin.student.create", compact('schoolClasses'));
     }
 
     public function store(Request $request)
@@ -30,17 +30,17 @@ class StudentController extends Controller
         $student->gender = $request->gender;
         $student->roll_number = $request->roll_number;
         $student->class_id = $request->class_id;
-        
+
         $student->save();
 
         return redirect()->route("student.index");
     }
 
-    public function edit($id) 
+    public function edit($id)
     {
         $student = Student::find($id);
         $schoolClasses = SchoolClass::all();
-        return view("admin.student.edit", compact("student" , 'schoolClasses'));
+        return view("admin.student.edit", compact("student", 'schoolClasses'));
     }
 
     public function update(Request $request, $id)
@@ -52,22 +52,26 @@ class StudentController extends Controller
         $student->gender = $request->gender;
         $student->roll_number = $request->roll_number;
         $student->class_id = $request->class_id;
-        
+
         $student->save();
 
         return redirect()->route("student.index");
     }
 
-    public function delete($id) 
+    public function delete($id)
     {
-        $student= Student::find($id);
+        $student = Student::find($id);
         $student->delete();
         return redirect()->route("student.index");
     }
 
     public function detail($id)
     {
-        $student= Student::find($id);
+        $student = Student::with([
+            'class.teacher',
+            'class.exams.subject'
+            
+        ])->find($id);
         return view('admin.student.show', compact('student'));
     }
 }
