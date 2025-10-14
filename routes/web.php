@@ -14,6 +14,33 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+
+
+
+
+
+Route::get('/arrays', function () {
+    return view('arrays.array');
+});
+
+Route::get('/arrays', function () {
+    return view('arrays.associative_array');
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Route::get('/dashboard', function () {
     return view('admin.dashboard.layouts.master');
 });
