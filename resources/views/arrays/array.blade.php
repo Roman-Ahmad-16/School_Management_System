@@ -36,5 +36,5 @@
     }
     echo "</ul>";
 
-    
+
 @endphp
